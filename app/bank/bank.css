@@ -223,3 +223,74 @@ body:has(.bank-scope) .header .logo{display:block;width:235px;height:65px;paddin
 .bank-admin-shell .admin-console td,.bank-admin-shell .admin-console th{padding:12px 14px}
 .bank-admin-shell .admin-console input[type=checkbox]{width:20px;min-height:20px}
 @media(max-width:767px){.bank-admin-shell{grid-template-columns:1fr}.bank-admin-shell aside>button{font-size:15px}.bank-admin-shell aside{position:static}}
+
+
+/* Final bank-workspace spacing pass: keep dense finance controls readable. */
+.bank-scope,
+.bank-admin-shell {
+  min-width: 0;
+}
+.bank-scope :is(.topbar, .top-actions, .toolbar-controls, .workspace-toolbar, .panel-heading, .form-grid, .filters, .dialog-footer) {
+  min-width: 0;
+  row-gap: 12px;
+}
+.bank-scope :is(.top-actions, .toolbar-controls, .workspace-toolbar, .panel-heading, .dialog-footer) {
+  flex-wrap: wrap;
+}
+.bank-scope :is(.form-grid, .stats-grid, .dashboard-grid, .transaction-grid, .report-grid) > * {
+  min-width: 0;
+}
+.bank-scope :is(.card, .panel, .stat-card, .dashboard-card, .report-sheet, .fund-dialog) {
+  min-width: 0;
+}
+.bank-scope :is(h1, h2, h3, h4, p, small, label, strong, a, td, th, dd, dt) {
+  overflow-wrap: anywhere;
+}
+.bank-scope .form-grid label {
+  line-height: 1.55;
+  gap: 9px;
+}
+.bank-scope .form-grid :is(input, select, textarea) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.bank-scope.fund-dialog .form-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: start;
+}
+.bank-scope.fund-dialog .dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.bank-admin-shell > * {
+  min-width: 0;
+}
+.bank-admin-shell .admin-console :is(.card, .panel, form, fieldset) {
+  min-width: 0;
+}
+.bank-admin-shell .admin-console :is(h1, h2, h3, p, label, td, th, button, a) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .bank-scope .topbar {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .bank-scope .workspace-toolbar,
+  .bank-scope .panel-heading {
+    align-items: flex-start;
+  }
+  .bank-scope.fund-dialog .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bank-scope.fund-dialog .dialog-footer {
+    justify-content: stretch;
+  }
+  .bank-scope.fund-dialog .dialog-footer > * {
+    flex: 1 1 100%;
+  }
+}
