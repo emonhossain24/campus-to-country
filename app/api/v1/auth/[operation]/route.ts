@@ -1,5 +1,4 @@
 import {readAuthInput,limitAuthAttempt,accessCookieOptions,refreshCookieOptions} from '@/lib/auth-security';
-import {readSiteSettings} from '@/lib/site-settings-server';
 import {cookies} from "next/headers";
 import {provider,identity,sameOrigin,failure,APIError} from "@/lib/backend";
 export const dynamic="force-dynamic";
@@ -30,5 +29,5 @@ export async function POST(req:Request,{params}:{params:Promise<{operation:strin
  if(typeof body.password!=="string"||body.password.length<10||body.password.length>128)throw new APIError(400,"Use a password with 10–128 characters");
  if(operation==="register"){const data=await provider("/auth/v1/signup","POST",{email:body.email,password:body.password});put(data);return Response.json({message:data?.access_token?"Account created.":"Check your email to confirm your account. Email delivery depends on the account provider."})}
  if(operation!=="login")throw new APIError(404,"Unknown account operation");
- const data=await provider("/auth/v1/token?grant_type=password","POST",{email:body.email,password:body.password});if((await readSiteSettings()).settings.notice.demoOnly){const u=await provider("/auth/v1/user","GET",undefined,data.access_token);const roles=await provider("/rest/v1/ctc_admins?user_id=eq."+encodeURIComponent(u.id),"GET",undefined,data.access_token);if(!roles?.length)throw new APIError(423,"Demo preview only. Please wait for the launch announcement before signing in.")}await provider("/rest/v1/rpc/ctc_keep_active","POST",{p_reason:"login"},data.access_token);put(data);return Response.json({ok:true});
+ const data=await provider("/auth/v1/token?grant_type=password","POST",{email:body.email,password:body.password});await provider("/rest/v1/rpc/ctc_keep_active","POST",{p_reason:"login"},data.access_token);put(data);return Response.json({ok:true});
  }catch(e){return failure(e)}}
