@@ -384,3 +384,190 @@ body{font-size:17px;line-height:1.75;background:#e6eeeb;color:#173b43}h1,h2,h3,h
 @media print{.header,.sidebar,.site-footer-clean,.print-hide,.toast{display:none!important}.application-layout{display:block}.content{max-width:none;padding:0}.card{break-inside:avoid;box-shadow:none}details:not([open])>*:not(summary){display:block!important}details>summary{list-style:none}.journey-hero{padding:1rem}}
 
 .visa-personal-timeline{list-style:none;padding:0 0 0 1rem;border-left:2px solid var(--line)}.visa-personal-timeline li{position:relative;padding:.5rem 0 .8rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem}.visa-personal-timeline li::before{content:"";position:absolute;left:-1.4rem;top:.8rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--accent,#286c68)}.visa-personal-timeline strong{flex-basis:100%}
+
+
+/* Global layout and text-spacing repair: keep independent controls and copy separated. */
+:where(.content, .auth-wrap, .public-layout) {
+  min-width: 0;
+}
+:where(.content, .auth-wrap) :is(h1, h2, h3) {
+  line-height: 1.28;
+  overflow-wrap: break-word;
+}
+:where(.content, .auth-wrap) :is(p, li, small, figcaption, dd) {
+  line-height: 1.65;
+}
+:where(.content, .auth-wrap) :is(.card, .module-card, .destination-card, .skill-card, .resource-card, .journey-application, .premium-lesson-card) {
+  min-width: 0;
+}
+:where(.content, .auth-wrap) :is(.card, .module-card, .destination-card, .skill-card, .resource-card, .journey-application, .premium-lesson-card) :is(h1, h2, h3, p, small, strong, a) {
+  overflow-wrap: anywhere;
+}
+:where(.content, .auth-wrap) :is(.page-heading, .section-title, .card-heading, .record-row, .calendar-toolbar, .filters, .form-actions, .row-actions, .tabs, .premium-nav, .journey-actions) {
+  min-width: 0;
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+:where(.content, .auth-wrap) :is(.two-columns, .reading-layout, .resource-grid, .module-grid, .destination-grid, .skill-grid, .facts-grid, .level-path, .premium-correction, .visa-bilingual, .visa-link-row, .editor-form) > * {
+  min-width: 0;
+}
+:where(.content, .auth-wrap) button,
+:where(.content, .auth-wrap) .button {
+  max-width: 100%;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:where(.content, .auth-wrap) input:not([type="checkbox"]):not([type="radio"]),
+:where(.content, .auth-wrap) select,
+:where(.content, .auth-wrap) textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+:where(.content, .auth-wrap) .table-wrap,
+:where(.content, .auth-wrap) .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Login, registration and recovery: full-width fields with clear separation. */
+.auth-wrap {
+  width: min(100% - 32px, 510px);
+  max-width: 510px;
+  margin: clamp(24px, 5vh, 56px) auto;
+}
+.auth-wrap .card {
+  padding: clamp(22px, 4vw, 40px);
+}
+.auth-wrap .card > .eyebrow {
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.auth-wrap h1 {
+  font-size: clamp(26px, 4vw, 32px);
+  line-height: 1.22;
+  margin: 0 0 12px;
+  overflow-wrap: normal;
+}
+.auth-wrap .card > p {
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+.auth-wrap form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  margin: 24px 0 0;
+  min-width: 0;
+}
+.auth-wrap form label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  line-height: 1.45;
+}
+.auth-wrap form label small {
+  line-height: 1.5;
+}
+.auth-wrap form input:not([type="checkbox"]):not([type="radio"]) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+}
+.auth-wrap form .button {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  justify-content: center;
+  gap: 10px;
+}
+.auth-wrap form + .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  gap: 10px;
+}
+.auth-wrap .auth-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin: 22px 0 16px;
+  line-height: 1.55;
+}
+.auth-wrap .auth-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.auth-wrap .form-message {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.auth-wrap .card > .small {
+  line-height: 1.65;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 760px) {
+  .content {
+    padding: clamp(16px, 4vw, 24px);
+  }
+  .auth-wrap {
+    width: min(100% - 28px, 510px);
+    margin: 20px auto;
+  }
+  .auth-wrap .card {
+    padding: 22px;
+  }
+  .content .two-columns,
+  .content .reading-layout,
+  .content .resource-grid,
+  .content .module-grid,
+  .content .destination-grid,
+  .content .skill-grid,
+  .content .facts-grid,
+  .content .level-path,
+  .content .premium-correction,
+  .content .visa-bilingual,
+  .content .visa-link-row,
+  .content .editor-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .content .page-heading,
+  .content .section-title {
+    align-items: flex-start;
+  }
+  .content .record-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .content .row-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .content table {
+    min-width: 640px;
+  }
+}
+@media (max-width: 420px) {
+  .content .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .auth-wrap .auth-links {
+    justify-content: flex-start;
+  }
+}
