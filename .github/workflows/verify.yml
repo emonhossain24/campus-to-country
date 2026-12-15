@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci --ignore-scripts
+      - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm run security:secrets
       - run: npm audit --omit=dev --audit-level=high
       - run: node --test --test-concurrency=4 tests-*.mjs
