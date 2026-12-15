@@ -9,7 +9,7 @@ permissions:
 jobs:
   regenerate-lockfile:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -17,12 +17,14 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22'
-      - name: Regenerate lockfile from scratch
+      - name: Rebuild lockfile with a full clean install
         run: |
-          rm -f package-lock.json
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - name: Verify clean install
-        run: npm ci --ignore-scripts
+          rm -rf node_modules package-lock.json
+          npm install --ignore-scripts --no-audit --no-fund
+      - name: Verify clean install from generated lockfile
+        run: |
+          rm -rf node_modules
+          npm ci --ignore-scripts --no-audit --no-fund
       - name: Commit repaired lockfile
         run: |
           git config user.name "github-actions[bot]"
