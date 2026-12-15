@@ -16,7 +16,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22'
-          cache: npm
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm run security:secrets
       - run: npm audit --omit=dev --audit-level=high
